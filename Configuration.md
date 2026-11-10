@@ -57,6 +57,14 @@ otherwise                → single-environment mode from WAZUH_* variables
 | `MCP_ENVS` | *(empty = all)* | Environment ids MCP clients may query. |
 | `AUDIT_LOG` | `true` | Append-only JSONL audit trail; `false` is for tests only. |
 | `AUDIT_LOG_FILE` | `logs/audit.jsonl` | Audit file path. |
+| `AUDIT_STRICT` | *(on in production)* | While the audit file cannot be written, state-changing requests answer 503 instead of running without a trace. |
+| `PRIVACY_SALT` | *(`APP_SECRET`, else random)* | Key for personal-data pseudonyms (`openssl rand -hex 32`). With neither set, a random key is drawn at every start: safe, but pseudonyms change on restart. |
+| `WDT_TRUSTED_ORIGINS` | *(empty)* | Extra origins allowed to send state-changing requests (comma separated). Only needed when the public URL differs from the `Host`/`X-Forwarded-Host` the app sees. |
+| `TRUSTED_PROXIES` | *(empty)* | Addresses/CIDRs of your reverse proxy: its `X-Forwarded-For` is believed (login throttling, audit) and — in SSO mode — only these peers may reach the UI. |
+| `PROXY_SECRET` | *(empty)* | SSO mode: requests must carry it as `X-WDT-Proxy-Secret`. |
+| `SSO_REQUIRE_USER` | `true` | SSO mode: refuse requests without a user header. |
+| `MCP_RATE_PER_MINUTE` | `120` | MCP requests per minute and client address (`0` = unlimited). |
+| `BACKUP_S3_*`, `BACKUP_PASSPHRASE` | *(empty)* | S3 target and the passphrase for automatic backups — see [Backup](Backup). |
 | `METRICS_TOKEN` | *(empty)* | Bearer token for `/metrics`; when empty an admin session is required. |
 | `MCP_TOKEN` | *(empty)* | Enables `POST /mcp`; without it the endpoint answers `404`. See [MCP](MCP). |
 
@@ -119,6 +127,8 @@ A channel is on when its fields are set. See [docs/notifications.md](https://git
 | `PRIVACY_IPS` | `keep` | `public` / `all`: pseudonymise IP addresses too. |
 | `PRIVACY_DETECT` | `true` | Flag personal data stored in clear text in the alerts. |
 | `INVENTORY` | *(empty)* | Expected agent names; missing/unexpected agents become flags. |
+| `HEALTH_ACCEPT` | *(empty)* | Comma-separated warning flag codes (e.g. `vuln_overdue`) that are shown as accepted and do not set health to “warn”. Critical flags are never downgraded. |
+| `IGNORE_AGENTS` | *(empty)* | Comma-separated agent names / fnmatch patterns left out of the “agents not active” flag. |
 | `RULE_DEPLOY_ENABLED` | `false` | Opt-in rule deployment (needs a separate API user). |
 | `WAZUH_DEPLOY_USER`, `WAZUH_DEPLOY_PASSWORD` | *(empty)* | That separate user. |
 | `RULE_DEPLOY_FILE` | `wdt_rules.xml` | One file in `etc/rules` on the manager. |
@@ -127,7 +137,7 @@ A channel is on when its fields are set. See [docs/notifications.md](https://git
 | `RULE_DEPLOY_ALLOW_INCONCLUSIVE` | `false` | Also deploy samples logtest cannot reproduce. |
 | `MAIL_MAX_PER_HOUR`, `MAIL_ALERT_LEVEL` | *(unset)*, `7` | Mail channel analysis (your `ossec.conf` limits). |
 
-`WDT_ALLOW_INSECURE_TLS=1` and `WDT_ALLOW_INSECURE_COOKIE=1` are deliberate lab overrides for the production
+`WDT_ALLOW_INSECURE_TLS=1`, `WDT_ALLOW_INSECURE_COOKIE=1` and `WDT_ALLOW_INSECURE_SMTP=1` are deliberate lab overrides for the production
 startup checks; see [docs/security-exceptions.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/security-exceptions.md).
 
 ## The YAML file
@@ -178,6 +188,8 @@ environments:
     window_max_hours: 96
     high_level: 7
     max_silence_minutes: 60
+    health_accept: []                 # known warning flags that should not turn health to "warn" (e.g. [vuln_overdue])
+    ignore_agents: []                 # agent names/globs left out of the "not active" flag (e.g. [old-web01, *-laptop])
     liveness: {enabled: true, interval_minutes: 10}
     privacy: {mode: off, ips: keep, detect: true}   # GDPR / KVKK — see Privacy
     context_file: context/prod.md
@@ -216,6 +228,30 @@ each block.
 The model never sends raw queries: tools build them and `app/query_guard.py` validates the field names, the
 window and the bucket counts first. The collector itself uses fixed, reviewed queries and is not limited by
 these values, so a tight cap cannot break a scheduled run.
+
+## Settings in the UI (0.10)
+
+Since 0.10 some behaviour is set in **Settings** (`/e/<env>/settings`, admin only) instead of the YAML file, and
+stored in the indexer (`<prefix>-settings`): the [Watch](Watch) (triggers, thresholds, channels, quiet hours,
+muted events), the AI-round times (override `schedule.times`/`days` when set), the masking profile
+([Privacy](Privacy)) and the backup reminder. Connections and credentials never move there. Every change is
+written to the audit trail with the names of the changed fields.
+
+Backups are configured in YAML (or with the `BACKUP_*` variables):
+
+```yaml
+backup:
+  passphrase: ${BACKUP_PASSPHRASE:-}   # automatic backups only
+  keep_events_days: 180                # watch events older than this are pruned (0 = keep)
+  s3:
+    endpoint: ${BACKUP_S3_ENDPOINT:-}
+    bucket: ${BACKUP_S3_BUCKET:-}
+    region: eu-central-1
+    access_key: ${BACKUP_S3_ACCESS_KEY:-}
+    secret_key: ${BACKUP_S3_SECRET_KEY:-}
+```
+
+See [Backup](Backup).
 
 ## Add an environment
 

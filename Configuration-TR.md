@@ -57,6 +57,14 @@ aksi halde                    → WAZUH_* değişkenleriyle tek ortam modu
 | `MCP_ENVS` | *(boş = tümü)* | MCP istemcilerinin sorgulayabileceği ortamlar. |
 | `AUDIT_LOG` | `true` | Eklemeli JSONL denetim kaydı; `false` yalnızca testler için. |
 | `AUDIT_LOG_FILE` | `logs/audit.jsonl` | Denetim dosyası yolu. |
+| `AUDIT_STRICT` | *(üretimde açık)* | Denetim dosyası yazılamıyorken durum değiştiren istekler iz bırakmadan çalışmak yerine 503 döner. |
+| `PRIVACY_SALT` | *(`APP_SECRET`, yoksa rastgele)* | Kişisel veri takma adlarının anahtarı (`openssl rand -hex 32`). İkisi de yoksa her açılışta rastgele anahtar üretilir: güvenlidir, ama takma adlar yeniden başlatmada değişir. |
+| `WDT_TRUSTED_ORIGINS` | *(boş)* | Durum değiştiren istek gönderebilecek ek kaynaklar (virgülle). Yalnızca dış adres, uygulamanın gördüğü `Host`/`X-Forwarded-Host` değerinden farklıysa gerekir. |
+| `TRUSTED_PROXIES` | *(boş)* | Reverse proxy'nizin adresleri/CIDR'leri: `X-Forwarded-For` başlığına güvenilir (giriş kısıtlaması, denetim kaydı) ve SSO modunda arayüze yalnızca bu adresler ulaşabilir. |
+| `PROXY_SECRET` | *(boş)* | SSO modu: istekler bunu `X-WDT-Proxy-Secret` başlığıyla taşımalıdır. |
+| `SSO_REQUIRE_USER` | `true` | SSO modu: kullanıcı başlığı olmayan istekler reddedilir. |
+| `MCP_RATE_PER_MINUTE` | `120` | İstemci adresi başına dakikalık MCP isteği (`0` = sınırsız). |
+| `BACKUP_S3_*`, `BACKUP_PASSPHRASE` | *(boş)* | S3 hedefi ve otomatik yedek parolası — bkz. [Yedekleme](Backup-TR). |
 | `METRICS_TOKEN` | *(boş)* | `/metrics` için Bearer token; boşsa admin oturumu gerekir. |
 | `MCP_TOKEN` | *(boş)* | `POST /mcp`'yi açar; yoksa uç nokta `404` döner. [MCP](MCP-TR). |
 
@@ -119,6 +127,8 @@ Bir kanal, alanları dolu olduğunda açıktır. Ayrıntılar: [docs/notificatio
 | `PRIVACY_IPS` | `keep` | `public` / `all`: IP adreslerini de takma adla değiştirir. |
 | `PRIVACY_DETECT` | `true` | Alarmlarda açık duran kişisel veriyi işaretler. |
 | `INVENTORY` | *(boş)* | Beklenen ajan adları; eksik/fazla ajanlar bayrak olur. |
+| `HEALTH_ACCEPT` | *(boş)* | Virgülle ayrılmış uyarı bayrağı kodları (ör. `vuln_overdue`); “kabul edildi” olarak gösterilir, sağlığı “uyarı”ya çekmez. Kritik bayraklar asla düşürülmez. |
+| `IGNORE_AGENTS` | *(boş)* | “Aktif değil” bayrağından çıkarılacak ajan adları / fnmatch kalıpları (virgülle). |
 | `RULE_DEPLOY_ENABLED` | `false` | İsteğe bağlı kural dağıtımı (ayrı API kullanıcısı gerekir). |
 | `WAZUH_DEPLOY_USER`, `WAZUH_DEPLOY_PASSWORD` | *(boş)* | O ayrı kullanıcı. |
 | `RULE_DEPLOY_FILE` | `wdt_rules.xml` | Yöneticide `etc/rules` altındaki tek dosya. |
@@ -127,7 +137,7 @@ Bir kanal, alanları dolu olduğunda açıktır. Ayrıntılar: [docs/notificatio
 | `RULE_DEPLOY_ALLOW_INCONCLUSIVE` | `false` | Logtest'in yeniden üretemediği örnekleri de dağıt. |
 | `MAIL_MAX_PER_HOUR`, `MAIL_ALERT_LEVEL` | *(yok)*, `7` | E-posta kanalı analizi (`ossec.conf` limitleriniz). |
 
-`WDT_ALLOW_INSECURE_TLS=1` ve `WDT_ALLOW_INSECURE_COOKIE=1` üretim açılış kontrolleri için bilinçli laboratuvar
+`WDT_ALLOW_INSECURE_TLS=1`, `WDT_ALLOW_INSECURE_COOKIE=1` ve `WDT_ALLOW_INSECURE_SMTP=1` üretim açılış kontrolleri için bilinçli laboratuvar
 istisnalarıdır; [docs/security-exceptions.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/security-exceptions.md).
 
 ## YAML dosyası
@@ -178,6 +188,8 @@ environments:
     window_max_hours: 96
     high_level: 7
     max_silence_minutes: 60
+    health_accept: []                 # sağlığı "uyarı"ya çekmemesi gereken bilinen uyarı bayrakları (ör. [vuln_overdue])
+    ignore_agents: []                 # "aktif değil" bayrağından çıkarılacak ajan adları/kalıpları (ör. [eski-web01, *-laptop])
     liveness: {enabled: true, interval_minutes: 10}
     privacy: {mode: off, ips: keep, detect: true}   # KVKK / GDPR — bkz. Gizlilik
     context_file: context/prod.md
@@ -215,6 +227,30 @@ Yalnızca YAML'da bulunan ortam seçenekleri (tek ortam modunda `.env` karşıl�
 Model asla ham sorgu göndermez: araçlar sorguyu kurar ve `app/query_guard.py` alan adlarını, pencereyi ve kova
 sayılarını önce doğrular. Toplayıcı sabit, gözden geçirilmiş sorgular kullanır ve bu limitlerden etkilenmez;
 yani dar bir tavan zamanlanmış koşuyu bozamaz.
+
+## Arayüzdeki ayarlar (0.10)
+
+0.10'dan beri bazı davranışlar YAML yerine **Ayarlar** sayfasından (`/e/<ortam>/settings`, yalnızca yönetici)
+yapılır ve indexer'da (`<önek>-settings`) saklanır: [Nöbet](Watch-TR) (tetikleyiciler, eşikler, kanallar, sessiz
+saatler, susturulan olaylar), AI turu saatleri (girildiyse `schedule.times`/`days` değerinin yerine geçer),
+maskeleme profili ([Gizlilik](Privacy-TR)) ve yedek hatırlatması. Bağlantılar ve kimlik bilgileri oraya asla
+taşınmaz. Her değişiklik, değişen alanların adlarıyla denetim kaydına yazılır.
+
+Yedekleme YAML'da (ya da `BACKUP_*` değişkenleriyle) yapılandırılır:
+
+```yaml
+backup:
+  passphrase: ${BACKUP_PASSPHRASE:-}   # yalnızca otomatik yedek için
+  keep_events_days: 180                # bundan eski nöbet olayları silinir (0 = tut)
+  s3:
+    endpoint: ${BACKUP_S3_ENDPOINT:-}
+    bucket: ${BACKUP_S3_BUCKET:-}
+    region: eu-central-1
+    access_key: ${BACKUP_S3_ACCESS_KEY:-}
+    secret_key: ${BACKUP_S3_SECRET_KEY:-}
+```
+
+Bkz. [Yedekleme](Backup-TR).
 
 ## Yeni ortam ekleme
 
