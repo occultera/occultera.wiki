@@ -1,7 +1,8 @@
 # Kurulum
 
 Üç desteklenen çalıştırma yolu var. Hepsi aynı konteyner imajını ve aynı yapılandırma dosyalarını kullanır;
-birini seçin ve [Yapılandırma](Configuration-TR) sayfasıyla devam edin.
+birini seçin ve [Yapılandırma](Configuration-TR) sayfasıyla devam edin. Demodan kendi Wazuh'unuzdan alınmış,
+denetlenmiş bir rapora kadar adım adım ilk çalıştırma için [Başlangıç](Getting-Started-TR) sayfasını izleyin.
 
 | Yol | Ne zaman | Süre |
 |---|---|---|
@@ -218,7 +219,7 @@ WDT_CONFIG=config/environments.yaml APP_PASSWORD=... uvicorn app.main:app --relo
 ```
 
 Uygulama `.env` dosyasını **kendisi okumaz**; değişkenleri dışa aktarın (veya `env_file` ile geçen Docker'ı
-kullanın). Python 3.11–3.13 desteklenir; `tzdata` saat dilimi veritabanını kurar, böylece slim imajlarda da
+kullanın). Python 3.11–3.15 desteklenir; `tzdata` saat dilimi veritabanını kurar, böylece slim imajlarda da
 `TZ` çalışır.
 
 ## TLS ve ters vekil (reverse proxy)
@@ -288,6 +289,9 @@ istisnası için [docs/security-exceptions.md](https://github.com/dururustem68/w
 
 ## Yükseltme ve geri dönüş
 
+Ön denetimler, geri dönüşün sınırları ve sürüm notlarıyla birlikte prosedür [Yükseltme](Upgrade-TR)
+sayfasındadır.
+
 Uygulama durumsuzdur: raporlar ve bilgi tabanı Wazuh Indexer'daki (`daily-triage-*`) belgelerdir. Veritabanı
 geçişi yoktur.
 
@@ -319,6 +323,9 @@ Mevcut koşular aranabilir kalır; `run_retention_days` (YAML) yalnızca eski ko
 dokunmaz.
 
 ## Sorun giderme
+
+En sık kurulum sorunları aşağıdadır; alanlara göre tam liste [Sorun giderme](Troubleshooting-TR)
+sayfasındadır.
 
 | Belirti | Neden ve çözüm |
 |---|---|

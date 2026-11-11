@@ -18,7 +18,7 @@ taslaklar yalnızca kopyala-yapıştır komutları gösterir; **Deploy** düğme
 ```yaml
 rule_deploy:
   enabled: false
-  username: ${PROD_DEPLOY_USER:-}     # salt okunur kullanıcı OLMAMALI — ortak ya da zayıf hesapla uygulama açılmaz
+  username: ${PROD_DEPLOY_USER:-}     # salt okunur kullanıcı OLMAMALI — ortak hesapta açılışta uyarı verilir; boş ya da örnek parolayla uygulama açılmaz
   password: ${PROD_DEPLOY_PASSWORD:-}
   file: wdt_rules.xml                 # etc/rules altındaki dosya adı; başka hiçbir şey yazılmaz
   id_min: 100000                      # aralık dışındaki taslaklar reddedilir

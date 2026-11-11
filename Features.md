@@ -18,7 +18,7 @@ copy-paste commands only, and the **Deploy** button is shown disabled with a lin
 ```yaml
 rule_deploy:
   enabled: false
-  username: ${PROD_DEPLOY_USER:-}     # NOT the read-only user — startup refuses a shared or weak account
+  username: ${PROD_DEPLOY_USER:-}     # NOT the read-only user — startup warns on a shared account and refuses an empty or example password
   password: ${PROD_DEPLOY_PASSWORD:-}
   file: wdt_rules.xml                 # plain file name in etc/rules; nothing else is written
   id_min: 100000                      # drafts outside the range are refused

@@ -1,7 +1,8 @@
 # Installation
 
 Three supported ways to run it. All of them use the same container image and the same configuration files;
-pick one and continue with [Configuration](Configuration).
+pick one and continue with [Configuration](Configuration). For a guided first run, from the demo to a checked
+report from your own Wazuh, follow [Getting started](Getting-Started).
 
 | Path | Use it when | Time |
 |---|---|---|
@@ -217,7 +218,7 @@ WDT_CONFIG=config/environments.yaml APP_PASSWORD=... uvicorn app.main:app --relo
 ```
 
 The application does **not** read `.env` itself; export the variables (or use Docker, which passes the file
-with `env_file`). Python 3.11–3.13 is supported; `tzdata` installs the timezone database, so the configured
+with `env_file`). Python 3.11–3.15 is supported; `tzdata` installs the timezone database, so the configured
 `TZ` works on slim images too.
 
 ## TLS and the reverse proxy
@@ -286,6 +287,8 @@ disabled for an endpoint, or `rule_deploy.enabled` without credentials. See
 
 ## Upgrade and rollback
 
+The procedure with pre-checks, limits of a rollback and notes per version is on the [Upgrade](Upgrade) page.
+
 The application is stateless: reports and the knowledge base are documents in the Wazuh Indexer
 (`daily-triage-*`). There is no database migration.
 
@@ -316,6 +319,9 @@ Read [CHANGELOG.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main
 runs stay searchable; `run_retention_days` (YAML) prunes old run documents only, never the knowledge base.
 
 ## Troubleshooting
+
+The most common installation problems are below; the full list by area is on the
+[Troubleshooting](Troubleshooting) page.
 
 | Symptom | Cause and fix |
 |---|---|
