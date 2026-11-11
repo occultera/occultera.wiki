@@ -20,7 +20,7 @@ saw, explains it and suggests what to tune. You decide; nothing changes in Wazuh
 
 ![Watch board](images/dashboard.png)
 
-**Current release:** 0.10.1 · **Licence:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
+**Current release:** 0.11.0 · **Licence:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
 
 ## What it is, and what it is not
 
@@ -65,7 +65,10 @@ events. The watch is switched on in **Settings → Watch**. → [Watch](Watch)
   deployment you explicitly approve.
 - Finds personal data stored in clear text in your logs and turns it into a recommendation.
 - Encrypted backups of its own data (download or S3), and a warning when an index retention policy would delete it.
-- A settings page, a read-only viewer role, SSO behind Keycloak/Authentik, a monthly audit report.
+- A dashboard with trend charts, severity bands and top rules, agents and sources, and a **MITRE ATT&CK** view of
+  the alerts (tactic strip, technique matrix, new techniques, tactics without alerts) — all without AI.
+- A settings page, a read-only viewer role (by password, or by SSO group behind Keycloak/Authentik), a monthly
+  audit report.
 
 ## Documentation map
 

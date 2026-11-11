@@ -20,7 +20,7 @@ lo explica y propone qué ajustar. Usted decide; nada cambia en Wazuh sin su apr
 
 ![Panel de guardia](images/dashboard.png)
 
-**Versión:** 0.10.1 · **Licencia:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
+**Versión:** 0.11.0 · **Licencia:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
 
 ## Qué es y qué no es
 
@@ -67,7 +67,11 @@ silencioso retiene todo salvo los eventos críticos. La vigilancia se activa en 
 - Detecta datos personales guardados en claro en sus logs y lo convierte en una recomendación.
 - Copias de seguridad cifradas de sus propios datos (descarga o S3) y un aviso si una política de retención de
   índices los fuera a borrar.
-- Página de ajustes, rol de solo lectura, SSO con Keycloak/Authentik, informe de auditoría mensual. Interfaz en
+- Un panel con gráficos de tendencia, bandas de gravedad y las reglas, agentes y orígenes más frecuentes, y una
+  vista **MITRE ATT&CK** de las alertas (franja de tácticas, matriz de técnicas, técnicas nuevas, tácticas sin
+  alertas), todo sin IA.
+- Página de ajustes, rol de solo lectura (por contraseña o por grupo SSO con Keycloak/Authentik), informe de
+  auditoría mensual. Interfaz en
   inglés, turco, español y alemán.
 
 ## Demo en cinco minutos (sin Wazuh)
@@ -79,7 +83,7 @@ cp .env.demo .env
 docker compose up -d --build
 ```
 
-Abra <http://127.0.0.1:8080>, entre con `demo-password-change-me` y cambie el idioma arriba a la derecha (ES).
+Abra <http://127.0.0.1:8080>, entre con `demo-password-change-me` y cambie el idioma abajo en la barra lateral (ES).
 La demo usa datos sintéticos y el proveedor `mock`, que escribe un informe de ejemplo sin llamar a un modelo;
 arranca con un informe terminado, eventos de la vigilancia con veredicto y sugerencias pendientes.
 

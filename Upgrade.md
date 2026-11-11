@@ -70,6 +70,20 @@ you took before the upgrade.
 
 ## Version notes
 
+### 0.11.0
+
+- **SSO roles (action needed behind an SSO proxy).** Before 0.11 every SSO user was an administrator. Now the
+  role comes from the proxy's group header: set `SSO_ADMIN_GROUPS` (and optionally `SSO_VIEWER_GROUPS`) and make
+  the proxy forward the groups (`X-authentik-groups`, `X-Auth-Request-Groups`). Without it every SSO user is a
+  read-only viewer. `SSO_DEFAULT_ROLE=admin` keeps the old behaviour for a transition; startup warns about it.
+  Details: [SSO proxy authentication](SSO-Proxy-Auth).
+- **New interface.** Sidebar navigation, a dashboard with charts and an ATT&CK page. No configuration needed;
+  bookmarks keep working. The dashboard takes `?env=` and `?period=24h|7d|30d`.
+- **ATT&CK tags on findings.** New runs store `mitre` and `mitre_tactics` on findings; older reports simply show
+  no tags.
+- Two more aggregation queries per environment when the dashboard is opened (cached for a minute). The Indexer
+  role needs no new permission.
+
 ### 0.10.1
 
 - **Personal-data masking is on by default.** An installation without a `privacy:` block now masks. To keep the
@@ -99,7 +113,7 @@ Older versions: the changelog.
 
 See also: [Backup](Backup) · [Compatibility](Compatibility) · [Troubleshooting](Troubleshooting)
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

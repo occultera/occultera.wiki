@@ -87,7 +87,7 @@ level 4, limited to `backup01` and the service account.
 
 The full procedure and what happens on failure: [Rule lifecycle](Rule-Lifecycle).
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

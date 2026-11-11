@@ -20,7 +20,7 @@ açıklar ve neyin ayarlanması gerektiğini önerir. Kararı siz verirsiniz; on
 
 ![Nöbet panosu](images/dashboard.png)
 
-**Sürüm:** 0.10.1 · **Lisans:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
+**Sürüm:** 0.11.0 · **Lisans:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x
 
 ## Nedir, ne değildir
 
@@ -65,7 +65,10 @@ bekletilir. Nöbet **Ayarlar → Nöbet** bölümünden açılır. → [Nöbet](
   dağıtımına gider.
 - Loglarınızda açık duran kişisel veriyi bulur ve öneriye dönüştürür.
 - Kendi verisinin şifreli yedeği (indirme ya da S3) ve bir indeks silme politikası onu silecekse uyarı.
-- Ayarlar sayfası, salt okunur görüntüleyici rolü, Keycloak/Authentik arkasında SSO, aylık denetim raporu.
+- Eğilim grafikleri, önem bantları, en sık kural, ajan ve kaynaklarla bir pano ve alarmların **MITRE ATT&CK**
+  görünümü (taktik şeridi, teknik matrisi, yeni teknikler, alarmı olmayan taktikler) — hepsi yapay zekâsız.
+- Ayarlar sayfası, salt okunur görüntüleyici rolü (parolayla ya da Keycloak/Authentik arkasında SSO grubuyla),
+  aylık denetim raporu.
 
 ## Dokümantasyon haritası
 
@@ -109,7 +112,7 @@ docker compose up -d --build
 ```
 
 <http://127.0.0.1:8080> adresini açın ve `demo-password-change-me` ile (`.env.demo` içindeki `APP_PASSWORD`) giriş
-yapın. Arayüz dilini sağ üstten TR seçerek değiştirebilirsiniz. Demo sentetik veri
+yapın. Arayüz dilini kenar çubuğunun en altından TR seçerek değiştirebilirsiniz. Demo sentetik veri
 kullanır (Jenkins brute force, SSH denemeleri, bağlantısı kopmuş ajan, zafiyet patlaması) ve `mock` sağlayıcısı
 model çağırmadan yer tutucu bir rapor yazar. Demo tamamlanmış bir raporla, AI hükmü verilmiş nöbet olaylarıyla
 ve bekleyen önerilerle açılır; her sayfada görülecek bir şey vardır.

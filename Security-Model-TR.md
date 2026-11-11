@@ -81,7 +81,7 @@ Gözden kaçması kolay iki nokta:
 | Katman | Etkisi |
 |---|---|
 | Açılış denetimleri | üretim modu yukarıdaki güvensiz ayarlarda durur; her ileti değişkenin adını verir |
-| Kimlik doğrulama | parola ve imzalı `HttpOnly`, `SameSite=Strict` çerez, giriş denemesi sınırı; ya da SSO proxy ([SSO proxy kimlik doğrulama](SSO-Proxy-Auth-TR)) |
+| Kimlik doğrulama | parola ve imzalı `HttpOnly`, `SameSite=Strict` çerez, giriş denemesi sınırı; ya da grup başlığı rolü belirleyen bir SSO proxy ([SSO proxy kimlik doğrulama](SSO-Proxy-Auth-TR)) |
 | Yetkilendirme | iki rol (yönetici, salt okunur görüntüleyici), yetki matrisi ve isteğe bağlı rol başına ortam listesi; her rota için sunucu tarafında denetlenir ([Görüntüleyici modu](Viewer-Mode-TR)) |
 | Sorgu sınırları | alan izin listesi; zaman aralığı, kova ve belge sayısı sınırı; alarm içine yerleştirilmiş metin keyfi ya da pahalı bir sorguya dönüşemez |
 | İstem enjeksiyonu | alarm içeriği istemde veri olarak işaretlenir; kandırılmış bir model bile yalnız bir kişiyi bekleyen bir öneri ekleyebilir |
@@ -143,7 +143,7 @@ belgesindedir.
 Ayrıca: [Güvenlik kontrol listesi](Security-Checklist-TR) · [Gizlilik](Privacy-TR) ·
 [Kural yaşam döngüsü](Rule-Lifecycle-TR)
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

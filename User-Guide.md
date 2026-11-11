@@ -4,16 +4,46 @@
 ([Getting started](Getting-Started)). Each section follows the same order: purpose, where to find it, how to use
 it, what to expect, security effect, what to check when it does not work.
 
-## The watch board and daily runs
+## The dashboard
 
-**Purpose.** One page that tells you whether the SIEM is healthy and what is waiting for you.
+**Purpose.** One page that tells you whether the SIEM is healthy, what the alerts look like, and what is
+waiting for you.
 
-**Where.** The start page after sign-in; one card per environment.
+**Where.** **Overview** at the top of the sidebar; it is the start page after sign-in. The sidebar lists your
+environments; pick one, and the menu below it opens that environment's pages.
+
+![Dashboard](images/dashboard.png)
+
+**What it shows**, for the period you choose at the top right (**24 h**, **7 days**, **30 days**):
+
+| Part | What it tells you |
+|---|---|
+| Environment tiles (with more than one environment) | per environment: health dot, alert count, level-high count and a small trend line; click one to switch |
+| Status line | health of the last report, the liveness check, the last report and the next scheduled run |
+| Key figures | alerts, alerts at or above the high level, critical alerts (level 12+), each with the change against the previous period of the same length and a trend line; agents with alerts; waiting recommendations (with the urgent ones); open questions |
+| Alert volume | all alerts, the high level and the critical band over time; hover a point for the exact numbers |
+| Severity | the alerts split into critical (12–15), high (your high level–11), medium and low |
+| MITRE ATT&CK tactics | the 14 tactics; the colour gets darker with more alerts, the small number is the alerts at the high level. Click a tactic to open the matrix filtered to it |
+| Top rules, agents, source addresses | where the high-level volume comes from; the orange part of a bar is the high-level share |
+| Work queue | recommendations waiting for a decision, open questions, rule changes, requests and open items |
+
+The numbers come from deterministic queries on the Indexer (no AI) and are cached for a minute. A red increase
+in the high or critical figure is worth a look; the alert total alone often grows with noise.
+
+**Security effect.** Reading the dashboard needs only the read permission. **Run check now** needs the
+administrator role; viewers see it disabled.
+
+**If it does not work.** "The numbers could not be loaded" means the Indexer did not answer; the work queue still
+works because it reads stored reports. See [Troubleshooting](Troubleshooting).
+
+## Daily runs
+
+**Purpose.** The AI round that turns the period into a report.
 
 **How it works.** A run happens on the schedule (one or more times a day, selectable weekdays) or when you
 press **Run check now**. The time window is *since the last successful run*, so a Monday run covers the weekend
 and nothing is analysed twice. `window_min_hours` applies when there is no earlier report, `window_max_hours`
-caps a long gap. On the environment page you can choose a fixed window instead (24 hours, 72 hours, 7 days).
+caps a long gap. On the environment's **Reports** page you can choose a fixed window instead (24 hours, 72 hours, 7 days).
 
 Each run has two parts:
 
@@ -23,8 +53,8 @@ Each run has two parts:
 2. **AI diagnosis**: the model reads that summary and your knowledge base, looks deeper with read-only tools and
    submits a structured report.
 
-**Expect.** A health state per environment (Healthy, Warning, Critical, Error), counters for alerts, real
-incidents and unreviewed findings, the number of waiting questions and proposals, and the time of the next run.
+**Expect.** A new report under **Reports**, a health state (Healthy, Warning, Critical, Error), new
+recommendations in the inbox and possibly questions for you.
 
 **Security effect.** Starting a run needs the admin role. A run only reads from Wazuh.
 
@@ -48,6 +78,11 @@ active. More in [Troubleshooting](Troubleshooting).
 Finding labels: *Real incident*, *Investigate*, *Detection gap*, *False positive*, *Baseline increase*,
 *Measurement*, *Expected*, *Correction*. Health comes before alerts on purpose: a quiet report from a SIEM that
 stopped receiving data is the worst case, and the infrastructure section is where you see it.
+
+Findings carry **ATT&CK tags** when the evidence supports them: technique ids such as `T1110.001` (linked to
+attack.mitre.org) and the tactics. They come from the `<mitre>` block of the rules behind the finding, plus the
+model's own mapping when it is clearly supported. Use them to group incidents and to talk to other teams in a
+shared vocabulary; they are not a severity.
 
 Every finding and question has a **Copy** button that puts the evidence, recommendation and commands on the
 clipboard as plain text for a ticket, a mail or a terminal.
@@ -143,6 +178,37 @@ gives the same report.
 **Limits.** It covers what this application observed and recorded. Months without stored runs are empty. It
 supports an ISO 27001 or ISMS review as evidence of monitoring activity; it does not show conformity by itself.
 
+## MITRE ATT&CK
+
+**Purpose.** See which attacker techniques your alerts point to, what is new, and which tactics produce no alert
+at all.
+
+**Where.** **ATT&CK** in the environment menu, or a tactic on the dashboard.
+
+![ATT&CK matrix](images/attack.png)
+
+**How to read it.**
+
+- **Key figures:** alerts with an ATT&CK mapping (and their share of all alerts), techniques seen, techniques
+  seen for the first time in 30 days, tactics without alerts.
+- **Matrix:** one column per tactic in kill-chain order, one cell per technique. Darker cells have more alerts;
+  the orange number is the high-level part; a cell with an orange frame and **NEW** was not seen in the 30 days
+  before the period. Cells link to the technique on attack.mitre.org. Click a column header to filter to it.
+- **Techniques table:** alerts, high-level alerts, change against the previous period, agents, the rules that
+  raised them and the last time seen.
+- **Tactics without alerts:** no rule carrying that tactic matched in the period (and, listed separately, not in
+  the 30 days before either).
+
+**What it does and does not mean.**
+
+- It only shows alerts whose rule has a `<mitre>` block. Many Wazuh ruleset rules have one; custom rules need
+  it added. A low mapped share means the view is thin, not that the environment is safe.
+- A tactic without alerts is a **hint** for a detection gap: either nothing of that kind happened, or no rule
+  detects it. It is not a measured coverage.
+- A rule mapped to several tactics lists its techniques under each of them, as the Wazuh dashboard does.
+
+**Security effect.** Read only; no AI. Choose 1, 7, 14 or 30 days at the top right.
+
 ## Noise map
 
 **Where.** **Noise map** in the environment menu, without AI. It shows the busiest rules of the last 1, 7, 14 or
@@ -151,7 +217,7 @@ you can ask the next run for a draft or create a skeleton draft yourself. Detail
 
 See also: [Rule lifecycle](Rule-Lifecycle) · [Watch](Watch) · [Scenarios](Scenarios) · [FAQ](FAQ)
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

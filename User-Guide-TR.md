@@ -4,16 +4,47 @@
 ([Başlangıç](Getting-Started-TR)). Her bölüm aynı sırayı izler: amaç, nerede, nasıl kullanılır, ne beklenir,
 güvenlik etkisi, çalışmazsa neye bakılır.
 
-## Nöbet panosu ve günlük koşular
+## Pano (dashboard)
 
-**Amaç.** SIEM'in sağlıklı olup olmadığını ve sizi neyin beklediğini tek sayfada göstermek.
+**Amaç.** SIEM'in sağlıklı olup olmadığını, alarmların nasıl göründüğünü ve sizi neyin beklediğini tek sayfada
+göstermek.
 
-**Nerede.** Girişten sonraki ilk sayfa; her ortam için bir kart.
+**Nerede.** Kenar çubuğunun en üstündeki **Genel bakış**; girişten sonraki ilk sayfadır. Kenar çubuğu
+ortamlarınızı listeler; birini seçtiğinizde altındaki menü o ortamın sayfalarını açar.
+
+![Pano](images/dashboard.png)
+
+**Ne gösterir** (sağ üstte seçtiğiniz dönem için: **24 saat**, **7 gün**, **30 gün**):
+
+| Bölüm | Ne söyler |
+|---|---|
+| Ortam kutucukları (birden fazla ortam varsa) | ortam başına sağlık noktası, alarm sayısı, yüksek seviye sayısı ve küçük bir eğilim çizgisi; tıklayınca o ortama geçer |
+| Durum satırı | son raporun sağlığı, canlılık kontrolü, son rapor ve sonraki zamanlanmış koşu |
+| Ana göstergeler | alarmlar, yüksek seviye ve üstü alarmlar, kritik alarmlar (seviye 12+), her biri aynı uzunluktaki önceki döneme göre değişim ve eğilim çizgisiyle; alarmı olan ajanlar; bekleyen öneriler (acil olanlarla); açık sorular |
+| Alarm hacmi | tüm alarmlar, yüksek seviye ve kritik bant zamana göre; kesin sayılar için bir noktanın üzerine gelin |
+| Önem dağılımı | alarmların kritik (12–15), yüksek (sizin yüksek seviyeniz–11), orta ve düşük olarak dağılımı |
+| MITRE ATT&CK taktikleri | 14 taktik; alarm arttıkça renk koyulaşır, küçük turuncu sayı yüksek seviyedeki alarmlardır. Bir taktiğe tıklayınca matris o taktiğe süzülmüş açılır |
+| En sık kurallar, ajanlar, kaynak adresler | yüksek seviye hacmin nereden geldiği; çubuğun turuncu kısmı yüksek seviye payıdır |
+| İş listesi | karar bekleyen öneriler, açık sorular, kural değişiklikleri, istekler ve açık maddeler |
+
+Sayılar Indexer üzerindeki deterministik sorgulardan gelir (yapay zekâ yok) ve bir dakika önbellekte tutulur.
+Yüksek ya da kritik göstergedeki kırmızı artış bakmaya değer; tek başına toplam alarm sayısı çoğu zaman gürültüyle
+büyür.
+
+**Güvenlik etkisi.** Panoyu okumak yalnız okuma yetkisi ister. **Şimdi kontrol et** yönetici rolü ister;
+görüntüleyiciler düğmeyi pasif görür.
+
+**Çalışmazsa.** "Sayılar yüklenemedi" uyarısı Indexer'ın cevap vermediğini gösterir; iş listesi saklanmış
+raporları okuduğu için yine çalışır. Bkz. [Sorun giderme](Troubleshooting-TR).
+
+## Günlük koşular
+
+**Amaç.** Dönemi rapora dönüştüren AI turu.
 
 **Nasıl çalışır.** Koşu, zamanlamaya göre (günde bir ya da birkaç kez, seçilebilir günlerde) ya da **Şimdi
 kontrol et** düğmesiyle başlar. Zaman penceresi *son başarılı koşudan beri*dir; pazartesi koşusu hafta sonunu
 kapsar ve hiçbir dönem iki kez incelenmez. Önceki rapor yoksa `window_min_hours` geçerlidir, uzun bir boşluğu
-`window_max_hours` sınırlar. Ortam sayfasında sabit bir pencere de seçebilirsiniz (24 saat, 72 saat, 7 gün).
+`window_max_hours` sınırlar. Ortamın **Raporlar** sayfasında sabit bir pencere de seçebilirsiniz (24 saat, 72 saat, 7 gün).
 
 Her koşunun iki parçası vardır:
 
@@ -23,8 +54,8 @@ Her koşunun iki parçası vardır:
 2. **Yapay zekâ teşhisi**: model bu özeti ve bilgi tabanınızı okur, salt okunur araçlarla derine iner ve
    yapılandırılmış bir rapor teslim eder.
 
-**Beklenen.** Ortam başına bir sağlık durumu (Sağlıklı, Uyarı, Kritik, Hata); alarm, gerçek olay ve bakılmamış
-bulgu sayaçları; bekleyen soru ve öneri sayısı; sonraki koşunun zamanı.
+**Beklenen.** **Raporlar** altında yeni bir rapor, bir sağlık durumu (Sağlıklı, Uyarı, Kritik, Hata), öneri
+kutusunda yeni öneriler ve belki size sorular.
 
 **Güvenlik etkisi.** Koşu başlatmak yönetici rolü ister. Koşu Wazuh'tan yalnız okur.
 
@@ -48,6 +79,11 @@ doğru olmalı. Düğme "meşgul" diyorsa o ortam için bir koşu zaten sürüyo
 Bulgu etiketleri: *Gerçek olay*, *İncelenecek*, *Tespit boşluğu*, *Yanlış pozitif*, *Baseline artışı*,
 *Ölçüm*, *Beklenen*, *Düzeltme*. Sağlık bilerek alarmlardan önce gelir: veri almayı bırakmış bir SIEM'den
 gelen sakin rapor en kötü durumdur ve bunu altyapı bölümünde görürsünüz.
+
+Kanıt desteklediğinde bulgular **ATT&CK etiketleri** taşır: `T1110.001` gibi teknik kimlikleri (attack.mitre.org'a
+bağlanır) ve taktikler. Bunlar bulgunun arkasındaki kuralların `<mitre>` bloğundan, açıkça desteklendiğinde de
+modelin kendi eşlemesinden gelir. Olayları gruplamak ve diğer ekiplerle ortak bir dille konuşmak için kullanın;
+bir önem derecesi değildir.
 
 Her bulguda ve soruda bir **Kopyala** düğmesi vardır; kanıtı, öneriyi ve komutları bilet, e-posta ya da
 terminal için düz metin olarak panoya alır.
@@ -148,6 +184,40 @@ aynı ay her zaman aynı raporu verir.
 ISO 27001 ya da ISMS gözden geçirmesini izleme faaliyetinin kanıtı olarak destekler; tek başına uygunluğu
 göstermez.
 
+## MITRE ATT&CK
+
+**Amaç.** Alarmlarınızın hangi saldırgan tekniklerine işaret ettiğini, neyin yeni olduğunu ve hangi taktiklerin
+hiç alarm üretmediğini görmek.
+
+**Nerede.** Ortam menüsünde **ATT&CK** ya da panodaki bir taktik.
+
+![ATT&CK matrisi](images/attack.png)
+
+**Nasıl okunur.**
+
+- **Ana göstergeler:** ATT&CK eşlemesi olan alarmlar (ve tüm alarmlar içindeki payları), görülen teknikler,
+  30 gün içinde ilk kez görülen teknikler, alarmı olmayan taktikler.
+- **Matris:** saldırı zinciri sırasına göre taktik başına bir sütun, teknik başına bir hücre. Koyu hücrelerde
+  daha çok alarm vardır; turuncu sayı yüksek seviyedeki kısımdır; turuncu çerçeveli ve **NEW** yazan hücre,
+  dönemden önceki 30 günde görülmemiştir. Hücreler attack.mitre.org'daki tekniğe bağlanır. Bir sütun başlığına
+  tıklayarak o taktiğe süzün.
+- **Teknikler tablosu:** alarmlar, yüksek seviyeli alarmlar, önceki döneme göre değişim, ajanlar, alarmı üreten
+  kurallar ve son görülme zamanı.
+- **Alarmı olmayan taktikler:** bu taktiği taşıyan hiçbir kural dönem içinde eşleşmedi (ve ayrıca listelenenler
+  önceki 30 günde de eşleşmedi).
+
+**Ne anlama gelir, ne gelmez.**
+
+- Yalnız kuralında `<mitre>` bloğu olan alarmlar görünür. Wazuh kural setindeki birçok kuralda vardır; özel
+  kurallara eklenmesi gerekir. Eşlenen payın düşük olması görünümün zayıf olduğunu gösterir, ortamın güvenli
+  olduğunu değil.
+- Alarmı olmayan bir taktik, bir tespit boşluğu için **ipucudur**: ya bu türden bir şey olmadı ya da hiçbir kural
+  onu algılamıyor. Ölçülmüş bir kapsam değildir.
+- Birden çok taktiğe eşlenmiş bir kuralın teknikleri, Wazuh panosunda olduğu gibi her taktiğin altında
+  listelenir.
+
+**Güvenlik etkisi.** Yalnız okuma; yapay zekâ yok. Sağ üstten 1, 7, 14 ya da 30 gün seçin.
+
 ## Gürültü haritası
 
 **Nerede.** Ortam menüsünde **Gürültü haritası**, yapay zekâsız. Son 1, 7, 14 ya da 30 günün en yoğun
@@ -158,7 +228,7 @@ Ayrıntı: [Özellikler](Features-TR).
 Ayrıca: [Kural yaşam döngüsü](Rule-Lifecycle-TR) · [Nöbet](Watch-TR) · [Örnek senaryolar](Scenarios-TR) ·
 [SSS](FAQ-TR)
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

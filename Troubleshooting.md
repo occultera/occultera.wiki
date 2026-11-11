@@ -14,7 +14,7 @@ docker compose exec triage python -m app.check     # Indexer, API, sources, mode
 ```
 
 `python -m app.check <env>` tests one environment, `--no-llm` skips the model. **Test connections** on the
-environment page runs the same test. Every log line and every audit record carries a request ID (the `X-Request-ID`
+environment's **Reports** page runs the same test. Every log line and every audit record carries a request ID (the `X-Request-ID`
 response header); searching the log for it gives the whole request.
 
 ## The container does not start
@@ -36,7 +36,9 @@ response header); searching the log for it gives the whole request.
 | *Too many attempts, wait 5 minutes* for everyone | all users share one address because forwarded headers are ignored | set `FORWARDED_ALLOW_IPS` to the address the container sees the proxy from |
 | `401` "did not come through the authenticating proxy" | SSO mode without a user header | forward `X-Forwarded-User` or `X-authentik-username`; check `TRUSTED_PROXIES` and `PROXY_SECRET` |
 | `403` "cross-origin request refused" on a button | the browser's `Origin` is not the host the application sees | `WDT_TRUSTED_ORIGINS=https://your.public.host` |
-| `403` on an action, page says read-only | signed in with the viewer password | sign in as administrator |
+| `403` on an action, page says read-only | signed in with the viewer password, or (SSO) not in a group of `SSO_ADMIN_GROUPS` | sign in as administrator; check the group name the proxy forwards |
+| `403` "no role in this application" | SSO: the user is in no listed group and `SSO_DEFAULT_ROLE` is `deny` | add the user to a group in `SSO_ADMIN_GROUPS` / `SSO_VIEWER_GROUPS` |
+| SSO: everyone is read-only after upgrading to 0.11 | no `SSO_ADMIN_GROUPS`, or the proxy forwards no group header | set the groups; forward `X-authentik-groups` / `X-Auth-Request-Groups` ([SSO proxy authentication](SSO-Proxy-Auth)) |
 | *You do not have access to this environment* | the role's environment list excludes it | `ADMIN_ENVS` / `VIEWER_ENVS` |
 | `503` "audit trail is not writable" | production mode refuses changes without an audit trail | make the log directory writable (the `audit` volume) |
 | `502` from the proxy, container healthy | the proxy points at the wrong host or port | port 8080; `docker compose ps` |
@@ -81,7 +83,7 @@ Without the API, alert analysis still works.
 |---|---|---|
 | No report at the scheduled time | container was not running, schedule disabled, wrong timezone | keep it running; `schedule.enabled`; `TZ` |
 | The button answers "busy" (`409`) | a run for this environment is active | wait; a run that died is recovered at the next start |
-| The window is shorter or longer than expected | it starts at the last **successful** run; `window_max_hours` caps it | choose a fixed window on the environment page for a one-off |
+| The window is shorter or longer than expected | it starts at the last **successful** run; `window_max_hours` caps it | choose a fixed window on the environment's **Reports** page for a one-off |
 | "Collection errors (blind spots)" lists entries | single queries failed | fix the cause shown; that section of the report is empty, not clean |
 | Zero alerts although Wazuh has alerts | wrong `alerts_index`, or the account cannot read it | check the pattern and the `_count` test above |
 | Flags only, no findings; the summary mentions an AI error | the model was unreachable or never submitted a report; a deterministic report was stored instead | see the next section; questions stay open for the next run |
@@ -105,7 +107,7 @@ Compare models with numbers instead of impressions: `python -m app.eval`
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Nothing arrives | no channel has all its fields set | press **Test notifications** on the environment page; it reports per channel |
+| Nothing arrives | no channel has all its fields set | press **Test notifications** on the environment's **Reports** page; it reports per channel |
 | The run summary is missing | off by default | `notify.on_run_summary: true` |
 | The same critical item is not repeated | by design, within `repeat_hours` (24) | – |
 | Teams: nothing | the old Office 365 connectors are retired | use the Workflows webhook |
@@ -166,7 +168,7 @@ Open an issue with the version (About page), how it is deployed, the request ID,
 Remove host names, IP addresses and tokens first. Security problems go privately through
 [GitHub security advisories](https://github.com/dururustem68/wazuh-daily-triage/security/advisories/new).
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

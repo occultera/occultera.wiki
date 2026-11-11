@@ -37,14 +37,15 @@ docker compose up -d --build
 <http://127.0.0.1:8080> adresini açın ve `demo-password-change-me` ile girin (`.env.demo` içindeki
 `APP_PASSWORD`).
 
-**Beklenen:** tek ortam kartı, bitmiş bir rapor, açık sorular ve bekleyen önerilerle **Nöbet panosu**.
+**Beklenen:** eğilim çizgili ana göstergeler, alarm hacmi grafiği, ATT&CK taktik şeridi ve bitmiş bir rapor, açık
+sorular ve bekleyen önerilerle iş listesini gösteren **Nöbet panosu**.
 
 **Olmadıysa:** giriş tekrar giriş sayfasına dönüyorsa düz HTTP üzerinde `COOKIE_SECURE=true` vardır.
 `.env.demo` bunu `false` yapar; değiştirmediğinizden emin olun.
 
 ## Adım 3 — Demo verisiyle bir koşu başlatın
 
-Panoda ya da ortam sayfasında **Şimdi kontrol et** düğmesine basın.
+Panoda (sağ üstte) ya da kenar çubuğundaki ortamın **Raporlar** sayfasında **Şimdi kontrol et** düğmesine basın.
 
 **Beklenen:** düğme önce çalışıyor durumuna geçer, sonra raporu açma bağlantısını gösterir. Demo `mock`
 sağlayıcısını kullanır: model çağırmadan yer tutucu bir rapor yazar; koşu saniyeler sürer ve maliyeti yoktur.
@@ -101,7 +102,7 @@ docker compose exec triage python -m app.check
 ```
 
 `python -m app.check` koşu başlatmadan Indexer'ı (alarmlar, zafiyetler, uygulamanın kendi indeksleri), Wazuh
-API'yi, varsa ek kaynakları ve modeli test eder. `--no-llm` model çağrısını atlar. Aynı test ortam sayfasındaki
+API'yi, varsa ek kaynakları ve modeli test eder. `--no-llm` model çağrısını atlar. Aynı test ortamın **Raporlar** sayfasındaki
 bağlantı testi düğmesidir.
 
 **Beklenen:** bütün kontroller geçer. Geçmeyeni devam etmeden düzeltin: yarım çalışan bir bağlantıyla alınan
@@ -139,7 +140,7 @@ tabanında bulun. Sonraki koşu bunları okur.
 - AI turları arasında acil uyarılar: [Nöbet](Watch-TR).
 - Birden fazla Wazuh: [Kurulum](Installation-TR) (A3) ve [Yapılandırma](Configuration-TR).
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

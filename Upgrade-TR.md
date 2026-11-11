@@ -72,6 +72,20 @@ etkisizdir. Eski sürüm yeni veriyle düzgün çalışmazsa yükseltmeden önce
 
 ## Sürüm notları
 
+### 0.11.0
+
+- **SSO rolleri (SSO vekili arkasında işlem gerekir).** 0.11 öncesinde her SSO kullanıcısı yöneticiydi. Artık rol,
+  vekilin grup başlığından gelir: `SSO_ADMIN_GROUPS` (isteğe bağlı olarak `SSO_VIEWER_GROUPS`) ayarlayın ve vekilin
+  grupları iletmesini sağlayın (`X-authentik-groups`, `X-Auth-Request-Groups`). Bunlar olmadan her SSO kullanıcısı
+  salt okunur görüntüleyicidir. Geçiş için `SSO_DEFAULT_ROLE=admin` eski davranışı korur; açılışta uyarı verilir.
+  Ayrıntı: [SSO proxy kimlik doğrulama](SSO-Proxy-Auth-TR).
+- **Yeni arayüz.** Kenar çubuğu menüsü, grafikli pano ve ATT&CK sayfası. Yapılandırma gerekmez; yer imleri
+  çalışmaya devam eder. Pano `?env=` ve `?period=24h|7d|30d` parametrelerini alır.
+- **Bulgularda ATT&CK etiketleri.** Yeni koşular bulgulara `mitre` ve `mitre_tactics` yazar; eski raporlar etiketsiz
+  görünür.
+- Pano açıldığında ortam başına iki toplama sorgusu daha (bir dakika önbellekli). Indexer rolüne yeni yetki
+  gerekmez.
+
 ### 0.10.1
 
 - **Kişisel veri maskeleme varsayılan olarak açık.** `privacy:` bloğu olmayan kurulum artık maskeler. Önceki
@@ -101,7 +115,7 @@ Daha eski sürümler: değişiklik günlüğü.
 
 Ayrıca: [Yedekleme](Backup-TR) · [Uyumluluk](Compatibility-TR) · [Sorun giderme](Troubleshooting-TR)
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

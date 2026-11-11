@@ -41,7 +41,8 @@ günlerde `python -m app.eval` ile ölçün.
 Evet. Her ortamın kendi bağlantısı, zamanlaması, bilgi tabanı, model ayarı ve takma adları vardır.
 
 **İş arkadaşlarıma salt okunur erişim verebilir miyim?**
-Evet, görüntüleyici parolasıyla: [Görüntüleyici modu](Viewer-Mode-TR). SSO arkasında her kullanıcı yöneticidir.
+Evet: görüntüleyici parolasıyla ya da SSO arkasında onları `SSO_VIEWER_GROUPS` içindeki bir gruba koyarak
+([Görüntüleyici modu](Viewer-Mode-TR)).
 
 **Erişilebilirlik için iki replika çalıştırabilir miyim?**
 Yalnız biri dışında hepsinde zamanlayıcı kapalıysa. Aksi hâlde her kontrol iki kez çalışır.
@@ -86,14 +87,15 @@ Hayır. Bağımsızdır ve Wazuh, Inc. ile bağlantısı yoktur. Lisans AGPL-3.0
 | Maskeleme profili | standart algılayıcılar ve Ayarlar'dan yönetilen kendi algılayıcılarınız |
 | Sorgu sınırları (query guard) | her model ya da MCP sorgusunun geçmesi gereken sınırlar: alanlar, zaman aralığı, sonuç boyutu |
 | MCP | Model Context Protocol; kendi yapay zekâ asistanınızın salt okunur araçları kullanmasını sağlar |
-| Görüntüleyici | salt okunur rol |
+| Görüntüleyici | salt okunur rol (görüntüleyici parolası ya da `SSO_VIEWER_GROUPS` içindeki bir SSO grubu) |
+| ATT&CK taktiği / tekniği | MITRE'nin saldırganın amacı (Credential Access) ve yöntemi (T1110 Brute Force) için adları; Wazuh kuralları bunları bir `<mitre>` bloğunda taşır |
 | Denetim izi | durum değişikliklerinin yalnız sona eklenen, özet zincirli dosyası; aylık denetim raporu değildir |
 
 ## Bilinen sınırlar
 
 Liste [Uyumluluk](Compatibility-TR) sayfasında, *Bilinen sınırlar* başlığı altında tutulur.
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

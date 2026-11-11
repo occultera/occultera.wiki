@@ -28,10 +28,10 @@ helm repo add wazuh-daily-triage https://dururustem68.github.io/wazuh-daily-tria
 helm repo update
 helm install wazuh-daily-triage wazuh-daily-triage/wazuh-daily-triage \
   --namespace wazuh-daily-triage --create-namespace \
-  --version 0.2.1 -f my-values.yaml
+  --version 0.3.0 -f my-values.yaml
 ```
 
-Chart 0.2.1, uygulamanın 0.10.1 sürümünü kurar. Üretimde önemli değerler:
+Chart 0.3.0, uygulamanın 0.11.0 sürümünü kurar. Üretimde önemli değerler:
 
 | Değer | Ne yazılır |
 |---|---|
@@ -90,7 +90,7 @@ görünür.
 | Düzen | Ayarlar |
 |---|---|
 | TLS arkasında uygulama parolası | `app.cookieSecure: true`, `app.forwardedAllowIPs` |
-| Önde SSO proxy (Keycloak ile oauth2-proxy, Authentik forward auth) | `AUTH_DISABLED=true`, proxy kullanıcı başlığını iletir, ayrıca `TRUSTED_PROXIES` ya da `PROXY_SECRET` |
+| Önde SSO proxy (Keycloak ile oauth2-proxy, Authentik forward auth) | `AUTH_DISABLED=true`, proxy kullanıcı ve grup başlığını iletir, `SSO_ADMIN_GROUPS` (ve `SSO_VIEWER_GROUPS`), ayrıca `TRUSTED_PROXIES` ya da `PROXY_SECRET` |
 
 `AUTH_DISABLED=true` iken NetworkPolicy isteğe bağlı değildir: yoksa cluster içindeki her şey arayüze giriş
 yapmadan ulaşır. 0.10'dan beri kullanıcı başlığı taşımayan istekler `401` alır. Çalışan örnekler:
@@ -129,7 +129,7 @@ helm -n wazuh-daily-triage rollback wazuh-daily-triage <revizyon>
 
 Önce yedek alın ve sürüm notlarını okuyun: [Yükseltme](Upgrade-TR).
 
-*0.10.1, chart 0.2.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0, chart 0.3.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

@@ -131,7 +131,7 @@ yoldan. Uygulamanın yazdığı her şey o tek dosyadadır; manager üzerinde
 
 Devamı: [Sorun giderme](Troubleshooting-TR).
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

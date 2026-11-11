@@ -93,14 +93,16 @@ parameter quirks: [docs/providers.md](https://github.com/dururustem68/wazuh-dail
 - **Custom masking patterns** are limited to a safe subset unless `google-re2` is installed.
 - **"What would it do?"** does not evaluate CDB lists, time windows and frequency rules.
 - **The "sudden increase" watch trigger** compares with the 24-hour average and does not know the time of day.
-- **Behind SSO every user is an administrator.** The read-only role exists with the built-in password login.
+- **Two roles only.** Administrator and read-only viewer, from the password or from SSO groups; no finer roles.
+- **The ATT&CK view depends on the rules' `<mitre>` blocks.** Alerts of rules without one are not in the matrix,
+  and a tactic without alerts is a hint, not a measured coverage gap.
 - **Watch events are not available over MCP.**
 - **The audit trail** is rotated at 20 MB with three generations, and lives on the application's volume.
 
 The repository copy of this matrix:
 [docs/compatibility.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/compatibility.md).
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

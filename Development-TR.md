@@ -100,7 +100,7 @@ ekleyin (bir test bunu zorlar), `CATALOG`, `LANG_NAMES` ve `OUTPUT_LANGUAGE` iç
 - Tehlikeli işlemler etkisini, ön koşulunu, onayını ve geri alma yolunu belirtir.
 - Ekran görüntüleri demodan alınır, asla gerçek bir ortamdan değil.
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

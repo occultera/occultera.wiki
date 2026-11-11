@@ -89,7 +89,7 @@ hesabıyla sınırlı bir alt kural önerir.
 
 Tam prosedür ve hata durumunda olanlar: [Kural yaşam döngüsü](Rule-Lifecycle-TR).
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

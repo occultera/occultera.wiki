@@ -43,6 +43,9 @@ change of exposure (new ingress, SSO, rule deployment switched on). Each item sa
 - [ ] `AUTH_DISABLED=true` is used **only** behind an SSO proxy that authenticates every request, and the
       application cannot be reached around the proxy (NetworkPolicy or firewall). `TRUSTED_PROXIES` or
       `PROXY_SECRET` is set. See [SSO proxy authentication](SSO-Proxy-Auth).
+- [ ] With SSO: `SSO_ADMIN_GROUPS` names the few people who may decide and deploy, everyone else is a viewer or
+      refused (`SSO_VIEWER_GROUPS`), and `SSO_DEFAULT_ROLE` is not `admin`. The proxy strips client-supplied group
+      headers.
 - [ ] With several environments in one installation, `ADMIN_ENVS`, `VIEWER_ENVS` and `MCP_ENVS` are set where
       roles must not see everything.
 
@@ -78,7 +81,7 @@ change of exposure (new ingress, SSO, rule deployment switched on). Each item sa
 Background for every item: [Security model](Security-Model) ·
 [docs/security-exceptions.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/security-exceptions.md)
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

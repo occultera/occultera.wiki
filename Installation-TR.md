@@ -97,15 +97,15 @@ docker compose up -d
 docker compose exec triage python -m app.check
 ```
 
-`python -m app.check [ortam…] [--no-llm]` (veya ortam sayfasındaki **Test connections**) Indexer'ı (alarm,
+`python -m app.check [ortam…] [--no-llm]` (veya ortamın **Raporlar** sayfasındaki **Test connections**) Indexer'ı (alarm,
 zafiyet ve depolama indeksleri), API'yi, yapılandırılmış ek kaynakları ve modeli koşu başlatmadan doğrular.
-Bildirimlerin kendi **Test notification** düğmesi vardır.
+Bildirimlerin kendi **Bildirim testi** düğmesi vardır.
 
 > `.env` içindeki yorumlar kendi satırında olmalıdır: `docker compose`, değer satırında `#` sonrasını değerin
 > parçası sayar.
 
 > **Üretimde imajı sabitleyin.** `docker-compose.yml` demoyu kolaylaştırmak için `:latest` kullanır. Üretimde
-> `ghcr.io/dururustem68/wazuh-daily-triage:0.10.1` (veya kendi digest'inizi) yazın; böylece yükseltme bilinçli
+> `ghcr.io/dururustem68/wazuh-daily-triage:0.11.0` (veya kendi digest'inizi) yazın; böylece yükseltme bilinçli
 > bir adım olur.
 
 ### A3. Birden çok Wazuh ortamı
@@ -172,7 +172,7 @@ app:
 
 ```sh
 helm install wazuh-daily-triage wazuh-daily-triage/wazuh-daily-triage \
-  --version 0.2.1 -f my-values.yaml
+  --version 0.3.0 -f my-values.yaml
 ```
 
 Depodan doğrudan: `helm install wazuh-daily-triage ./deploy/helm/wazuh-daily-triage -f my-values.yaml`.
@@ -188,7 +188,7 @@ Depodan doğrudan: `helm install wazuh-daily-triage ./deploy/helm/wazuh-daily-tr
 cp -r deploy/kubernetes/example ~/triage-overlay
 cd ~/triage-overlay
 # depo dışında göreli "../base" çözülmez — sürümü sabitlenmiş uzak base'i gösterin:
-sed -i 's#^  - ../base.*#  - https://github.com/dururustem68/wazuh-daily-triage//deploy/kubernetes/base?ref=v0.10.1#' kustomization.yaml
+sed -i 's#^  - ../base.*#  - https://github.com/dururustem68/wazuh-daily-triage//deploy/kubernetes/base?ref=v0.11.0#' kustomization.yaml
 cp secret.env.example secret.env
 vi secret.env environments.yaml context.md
 kubectl apply -k .
@@ -274,7 +274,7 @@ curl -fsS http://127.0.0.1:8080/metrics     # admin oturumu veya METRICS_TOKEN g
 
 Ardından:
 
-1. Ortam sayfasını açıp **Test connections** düğmesine basın.
+1. Kenar çubuğundan ortamın **Raporlar** sayfasını açıp **Test connections** düğmesine basın.
 2. **Run check now** ile (veya zamanlamayı bekleyerek) bir raporun oluştuğunu doğrulayın.
 3. Bir bulguyu onaylayın veya reddedin; **Knowledge base** sayfasında kararın saklandığını görün.
 4. Denetim kaydında kararı kontrol edin (`docker compose exec triage tail logs/audit.jsonl`).
@@ -303,7 +303,7 @@ docker compose exec triage python -m app.check
 
 # Helm
 helm upgrade wazuh-daily-triage wazuh-daily-triage/wazuh-daily-triage \
-  --version 0.2.1 -f my-values.yaml
+  --version 0.3.0 -f my-values.yaml
 helm rollback wazuh-daily-triage 1     # gerekirse
 ```
 

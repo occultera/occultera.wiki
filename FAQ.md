@@ -41,7 +41,8 @@ than trusting a general ranking.
 Yes. Each environment has its own connection, schedule, knowledge base, model setting and pseudonyms.
 
 **Can I give colleagues read-only access?**
-Yes, with the viewer password: [Viewer mode](Viewer-Mode). Behind SSO every user is an administrator.
+Yes: with the viewer password, or behind SSO by putting them into a group of `SSO_VIEWER_GROUPS`
+([Viewer mode](Viewer-Mode)).
 
 **Can I run two replicas for availability?**
 Only with the scheduler disabled on all but one. Otherwise every check runs twice.
@@ -85,14 +86,15 @@ through [security advisories](https://github.com/dururustem68/wazuh-daily-triage
 | Masking profile | the standard detectors plus your own, managed in Settings |
 | Query guard | the limits every model or MCP query must pass: fields, time range, result size |
 | MCP | Model Context Protocol; lets your own AI assistant use the read-only tools |
-| Viewer | the read-only role |
+| Viewer | the read-only role (viewer password, or an SSO group in `SSO_VIEWER_GROUPS`) |
+| ATT&CK tactic / technique | MITRE's names for an attacker's goal (Credential Access) and method (T1110 Brute Force); Wazuh rules carry them in a `<mitre>` block |
 | Audit trail | the append-only, hash-chained file of state changes; not the monthly audit report |
 
 ## Known limitations
 
 The list is kept on the [Compatibility](Compatibility) page, under *Known limits*.
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

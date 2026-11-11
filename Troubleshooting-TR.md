@@ -13,7 +13,7 @@ docker compose logs --tail 100 triage              # açılış satırları neyi
 docker compose exec triage python -m app.check     # Indexer, API, kaynaklar, model
 ```
 
-`python -m app.check <ortam>` tek ortamı test eder, `--no-llm` modeli atlar. Ortam sayfasındaki **Bağlantıları
+`python -m app.check <ortam>` tek ortamı test eder, `--no-llm` modeli atlar. Ortamın **Raporlar** sayfasındaki **Bağlantıları
 test et** düğmesi aynı testi çalıştırır. Her log satırı ve her denetim kaydı bir istek kimliği taşır
 (`X-Request-ID` yanıt başlığı); logda bu kimliği aramak isteğin tamamını verir.
 
@@ -36,7 +36,9 @@ test et** düğmesi aynı testi çalıştırır. Her log satırı ve her denetim
 | Herkes için "çok fazla deneme" uyarısı | iletilen başlıklar yok sayıldığı için bütün kullanıcılar tek adres görünüyor | `FORWARDED_ALLOW_IPS` değerini proxy'nin konteynerden görünen adresi yapın |
 | `401` "did not come through the authenticating proxy" | SSO modunda kullanıcı başlığı yok | `X-Forwarded-User` ya da `X-authentik-username` iletin; `TRUSTED_PROXIES` ve `PROXY_SECRET` değerlerini denetleyin |
 | Bir düğmede `403` "cross-origin request refused" | tarayıcının `Origin` değeri uygulamanın gördüğü sunucu adı değil | `WDT_TRUSTED_ORIGINS=https://genel.adresiniz` |
-| İşlemde `403`, sayfa salt okunur diyor | görüntüleyici parolasıyla girilmiş | yönetici olarak girin |
+| İşlemde `403`, sayfa salt okunur diyor | görüntüleyici parolasıyla girilmiş ya da (SSO) `SSO_ADMIN_GROUPS` içindeki bir grupta değil | yönetici olarak girin; vekilin ilettiği grup adını denetleyin |
+| `403` "rolü yok" | SSO: kullanıcı listelenen hiçbir grupta değil ve `SSO_DEFAULT_ROLE` değeri `deny` | kullanıcıyı `SSO_ADMIN_GROUPS` / `SSO_VIEWER_GROUPS` içindeki bir gruba ekleyin |
+| SSO: 0.11'e yükseltmeden sonra herkes salt okunur | `SSO_ADMIN_GROUPS` yok ya da vekil grup başlığı iletmiyor | grupları tanımlayın; `X-authentik-groups` / `X-Auth-Request-Groups` iletin ([SSO proxy kimlik doğrulama](SSO-Proxy-Auth-TR)) |
 | *Bu ortama erişim yetkiniz yok* | rolün ortam listesi bu ortamı içermiyor | `ADMIN_ENVS` / `VIEWER_ENVS` |
 | `503` "audit trail is not writable" | üretim modu denetim izi olmadan değişikliği reddeder | log dizinini yazılabilir yapın (`audit` birimi) |
 | Proxy'den `502`, konteyner sağlıklı | proxy yanlış sunucuya ya da porta bakıyor | port 8080; `docker compose ps` |
@@ -80,7 +82,7 @@ API olmadan alarm analizi yine çalışır.
 |---|---|---|
 | Zamanında rapor yok | konteyner çalışmıyordu, zamanlama kapalı, saat dilimi yanlış | çalışır tutun; `schedule.enabled`; `TZ` |
 | Düğme "meşgul" diyor (`409`) | bu ortam için bir koşu sürüyor | bekleyin; yarıda kalmış koşu bir sonraki açılışta toparlanır |
-| Pencere beklenenden kısa ya da uzun | son **başarılı** koşudan başlar; `window_max_hours` sınırlar | tek seferlik için ortam sayfasında sabit pencere seçin |
+| Pencere beklenenden kısa ya da uzun | son **başarılı** koşudan başlar; `window_max_hours` sınırlar | tek seferlik için ortamın **Raporlar** sayfasında sabit pencere seçin |
 | "Toplama hataları (kör nokta)" satırları var | tekil sorgular başarısız | gösterilen nedeni giderin; raporun o bölümü temiz değil, boştur |
 | Wazuh'ta alarm var ama sayı sıfır | yanlış `alerts_index` ya da hesap okuyamıyor | deseni ve yukarıdaki `_count` testini denetleyin |
 | Yalnız bayraklar var, bulgu yok; özet yapay zekâ hatasından söz ediyor | modele ulaşılamadı ya da model rapor teslim etmedi; yerine deterministik rapor kaydedildi | sonraki bölüme bakın; sorular bir sonraki koşuya açık kalır |
@@ -104,7 +106,7 @@ Modelleri izlenimle değil sayıyla karşılaştırın: `python -m app.eval`
 
 | Belirti | Neden | Çözüm |
 |---|---|---|
-| Hiçbir şey gelmiyor | hiçbir kanalın alanları tam değil | ortam sayfasında **Bildirim testi** düğmesine basın; kanal kanal sonuç verir |
+| Hiçbir şey gelmiyor | hiçbir kanalın alanları tam değil | ortamın **Raporlar** sayfasında **Bildirim testi** düğmesine basın; kanal kanal sonuç verir |
 | Koşu özeti gelmiyor | varsayılan olarak kapalı | `notify.on_run_summary: true` |
 | Aynı kritik madde tekrarlanmıyor | tasarım gereği, `repeat_hours` (24) içinde | – |
 | Teams: gelmiyor | eski Office 365 bağlayıcıları kaldırıldı | Workflows webhook'unu kullanın |
@@ -167,7 +169,7 @@ Sürümü (Hakkında sayfası), kurulum biçimini, istek kimliğini ve ilgili lo
 [GitHub güvenlik bildirimleri](https://github.com/dururustem68/wazuh-daily-triage/security/advisories/new)
 üzerinden özel olarak iletilir.
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

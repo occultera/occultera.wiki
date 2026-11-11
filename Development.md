@@ -98,7 +98,7 @@ UI strings are dictionaries in `app/i18n.py` and `app/i18n_v10.py`. Add a dictio
 - Dangerous operations state their effect, prerequisite, confirmation and rollback.
 - Screenshots come from the demo, never from a real environment.
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

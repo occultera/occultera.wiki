@@ -1,4 +1,4 @@
-**Wazuh Daily Triage 0.10.1**
+**Wazuh Daily Triage 0.11.0**
 
 [English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR)
 
@@ -16,7 +16,7 @@
 - [Viewer mode](Viewer-Mode)
 
 **Use**
-- [User guide](User-Guide)
+- [User guide: dashboard, ATT&CK](User-Guide)
 - [Rule lifecycle](Rule-Lifecycle)
 - [Watch (urgent alerts)](Watch)
 - [MCP server](MCP)
@@ -54,7 +54,7 @@
 - [Görüntüleyici modu](Viewer-Mode-TR)
 
 **Kullanım**
-- [Kullanıcı rehberi](User-Guide-TR)
+- [Kullanıcı rehberi: pano, ATT&CK](User-Guide-TR)
 - [Kural yaşam döngüsü](Rule-Lifecycle-TR)
 - [Nöbet (acil uyarılar)](Watch-TR)
 - [MCP sunucusu](MCP-TR)

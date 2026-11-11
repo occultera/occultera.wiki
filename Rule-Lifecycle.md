@@ -124,7 +124,7 @@ deployment. Everything the application ever wrote is in the one file; on the man
 
 More: [Troubleshooting](Troubleshooting).
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

@@ -44,6 +44,9 @@ ingress, SSO, kural dağıtımının açılması) yeniden üzerinden geçin. Her
 - [ ] `AUTH_DISABLED=true` **yalnız** her isteği doğrulayan bir SSO proxy arkasında kullanılıyor ve uygulamaya
       proxy'yi atlayarak ulaşılamıyor (NetworkPolicy ya da güvenlik duvarı). `TRUSTED_PROXIES` ya da
       `PROXY_SECRET` tanımlı. Bkz. [SSO proxy kimlik doğrulama](SSO-Proxy-Auth-TR).
+- [ ] SSO ile: `SSO_ADMIN_GROUPS` yalnız karar verip dağıtım yapabilecek az sayıda kişiyi içeriyor, diğer herkes
+      görüntüleyici ya da reddediliyor (`SSO_VIEWER_GROUPS`) ve `SSO_DEFAULT_ROLE` değeri `admin` değil. Vekil,
+      istemcinin gönderdiği grup başlıklarını siliyor.
 - [ ] Tek kurulumda birden çok ortam varsa ve roller her şeyi görmemeliyse `ADMIN_ENVS`, `VIEWER_ENVS` ve
       `MCP_ENVS` ayarlı.
 
@@ -79,7 +82,7 @@ ingress, SSO, kural dağıtımının açılması) yeniden üzerinden geçin. Her
 Her maddenin arka planı: [Güvenlik modeli](Security-Model-TR) ·
 [docs/security-exceptions.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/security-exceptions.md)
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

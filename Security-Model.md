@@ -80,7 +80,7 @@ Two points that are easy to miss:
 | Layer | Effect |
 |---|---|
 | Startup checks | production mode stops on the unsafe settings listed above; every message names the variable |
-| Authentication | password and a signed `HttpOnly`, `SameSite=Strict` cookie with login throttling; or an SSO proxy ([SSO proxy authentication](SSO-Proxy-Auth)) |
+| Authentication | password and a signed `HttpOnly`, `SameSite=Strict` cookie with login throttling; or an SSO proxy whose group header decides the role ([SSO proxy authentication](SSO-Proxy-Auth)) |
 | Authorization | two roles, admin and read-only viewer, with a permission matrix and optional per-role environment lists; enforced on the server for every route ([Viewer mode](Viewer-Mode)) |
 | Query guard | field allow-list, capped time range, bucket and document counts; injected text in an alert cannot become an arbitrary or expensive query |
 | Prompt injection | alert content is marked as data in the prompt; even a fooled model can only add a proposal that waits for a person |
@@ -137,7 +137,7 @@ Deliberate overrides and accepted risks are listed in
 
 See also: [Security checklist](Security-Checklist) · [Privacy](Privacy) · [Rule lifecycle](Rule-Lifecycle)
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 

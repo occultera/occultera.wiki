@@ -93,14 +93,16 @@ parametre farkları: [docs/providers.md](https://github.com/dururustem68/wazuh-d
 - **Özel maskeleme desenleri**, `google-re2` kurulu değilse güvenli bir alt kümeyle sınırlıdır.
 - **"What would it do?"**, CDB listelerini, zaman pencerelerini ve frekans kurallarını değerlendirmez.
 - **Nöbetin "ani artış" tetikleyicisi** 24 saatlik ortalamayla karşılaştırır, günün saatini bilmez.
-- **SSO arkasında her kullanıcı yöneticidir.** Salt okunur rol, yerleşik parola girişiyle vardır.
+- **Yalnız iki rol.** Yönetici ve salt okunur görüntüleyici; paroladan ya da SSO gruplarından; daha ince rol yok.
+- **ATT&CK görünümü kuralların `<mitre>` bloklarına bağlıdır.** Bloğu olmayan kuralların alarmları matriste yer
+  almaz; alarmı olmayan bir taktik ölçülmüş bir kapsam boşluğu değil, bir ipucudur.
 - **Nöbet olayları MCP üzerinden sunulmaz.**
 - **Denetim izi** 20 MB'ta üç kuşakla döner ve uygulamanın biriminde durur.
 
 Bu matrisin depodaki kopyası:
 [docs/compatibility.md](https://github.com/dururustem68/wazuh-daily-triage/blob/main/docs/compatibility.md).
 
-*0.10.1 için geçerlidir · gözden geçirme: 2026-11-11*
+*0.11.0 için geçerlidir · gözden geçirme: 2026-11-11*
 
 ---
 

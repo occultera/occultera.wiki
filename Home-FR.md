@@ -22,7 +22,7 @@ Wazuh sans votre accord.
 
 ![Tableau de veille](images/dashboard.png)
 
-**Version :** 0.10.1 · **Licence :** AGPL-3.0-only · **Python :** 3.11–3.15 · **Wazuh :** 4.x
+**Version :** 0.11.0 · **Licence :** AGPL-3.0-only · **Python :** 3.11–3.15 · **Wazuh :** 4.x
 
 ## Ce que c'est, et ce que ce n'est pas
 
@@ -70,7 +70,11 @@ retiennent tout sauf les événements critiques. La surveillance s'active dans *
 - Repère les données personnelles stockées en clair dans vos journaux et en fait une recommandation.
 - Sauvegardes chiffrées de ses propres données (téléchargement ou S3) et un avertissement si une politique de
   rétention d'index allait les supprimer.
-- Page de réglages, rôle en lecture seule, SSO derrière Keycloak/Authentik, rapport d'audit mensuel.
+- Un tableau de bord avec courbes de tendance, niveaux de gravité et règles, agents et sources les plus actifs, et
+  une vue **MITRE ATT&CK** des alertes (bandeau des tactiques, matrice des techniques, nouvelles techniques,
+  tactiques sans alerte), le tout sans IA.
+- Page de réglages, rôle en lecture seule (par mot de passe ou par groupe SSO derrière Keycloak/Authentik),
+  rapport d'audit mensuel.
 
 ## Démo en cinq minutes (sans Wazuh)
 

@@ -35,7 +35,8 @@ with `WDT_DEMO=true` added above another `WDT_DEMO=` line; the last line wins. U
 
 Open <http://127.0.0.1:8080> and sign in with `demo-password-change-me` (the `APP_PASSWORD` in `.env.demo`).
 
-**Expected:** the **Watch board** with one environment card, a finished report, open questions and waiting
+**Expected:** the **Watch board** dashboard: key figures with trend lines, the alert volume chart, the ATT&CK
+tactic strip and the work queue with a finished report, open questions and waiting
 recommendations.
 
 **If not:** a login that returns to the login page means `COOKIE_SECURE=true` over plain HTTP. `.env.demo` sets
@@ -43,7 +44,7 @@ it to `false`; check that you did not change it.
 
 ## Step 3 — Start a run on the demo data
 
-Press **Run check now** on the board or on the environment page.
+Press **Run check now** on the dashboard (top right) or on the environment's **Reports** page in the sidebar.
 
 **Expected:** the button shows *Running…*, then *Done — open report*. The demo uses the `mock` provider: it
 writes a placeholder report without calling a model, so the run takes seconds and costs nothing.
@@ -100,7 +101,7 @@ docker compose exec triage python -m app.check
 
 `python -m app.check` tests the Indexer (alerts, vulnerabilities, the application's own indices), the Wazuh API,
 any extra sources and the model, without starting a run. `--no-llm` skips the model call. The same test is the
-**Test connections** button on the environment page.
+**Test connections** button on the environment's **Reports** page.
 
 **Expected:** every check passes. Fix what does not before you continue: a run on a half-working connection
 produces a report with blind spots.
@@ -137,7 +138,7 @@ knowledge base. The next run reads them.
 - Urgent alerts between AI rounds: [Watch](Watch).
 - More than one Wazuh: [Installation](Installation) (A3) and [Configuration](Configuration).
 
-*Applies to 0.10.1 · reviewed 2026-11-11*
+*Applies to 0.11.0 · reviewed 2026-11-11*
 
 ---
 
