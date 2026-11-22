@@ -1,6 +1,6 @@
 # Occultera — Wiki (Türkçe)
 
-[English](Home) · **Türkçe** · [Español](Home-ES) · [Français](Home-FR)
+[English](Home) · **Türkçe** · [Español](Home-ES) · [Français](Home-FR) · [Deutsch](Home-DE)
 
 Uygulama arayüzü Almancayı da destekler; wiki Almancaya bütünüyle çevrilmemiştir.
 

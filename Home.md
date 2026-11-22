@@ -1,6 +1,6 @@
 # Occultera — Wiki
 
-**English** · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR)
+**English** · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR) · [Deutsch](Home-DE)
 
 The application interface also supports German; the wiki is not fully translated into German.
 
