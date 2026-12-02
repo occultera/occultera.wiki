@@ -1,5 +1,7 @@
 # Getting started: from the demo to your first real report
 
+**English** · [Türkçe](Getting-Started-TR) · [Español](Getting-Started-ES) · [Français](Getting-Started-FR) · [Deutsch](Getting-Started-DE)
+
 **For:** anyone installing the tool for the first time. **Goal:** a report from your own Wazuh that you have
 checked field by field. Allow 10 minutes for the demo and 30–60 minutes for the real connection.
 
@@ -37,7 +39,7 @@ with `WDT_DEMO=true` added above another `WDT_DEMO=` line; the last line wins. U
 
 Open <http://127.0.0.1:8080> and sign in with `demo-password-change-me` (the `APP_PASSWORD` in `.env.demo`).
 
-**Expected:** the **Watch board** dashboard: key figures with trend lines, the alert volume chart, the ATT&CK
+**Expected:** the **Overview** dashboard: key figures with trend lines, the alert volume chart, the ATT&CK
 tactic strip and the work queue with a finished report, open questions and waiting
 recommendations. The demo has two sources with the same story: **Demo Wazuh** (4.x, shown first) and **Demo Wazuh
 5.0 (preview)** — Wazuh 5.x in test mode; switch between them with the environment tiles.
@@ -142,8 +144,8 @@ knowledge base. The next run reads them.
 - Urgent alerts between AI rounds: [Watch](Watch).
 - More than one Wazuh: [Installation](Installation) (A3) and [Configuration](Configuration).
 
-*Applies to 0.19.0 · demo steps 2–4 run on the 0.19.0 code (step 1 on 0.15.0), steps 5–8 checked against the 0.18.0 code · 2026-11-30*
+*Applies to 0.20.0 · demo steps 2–4 run on the 0.19.0 code (step 1 on 0.15.0), steps 5–8 checked against the 0.18.0 code · 2026-11-30*
 
 ---
 
-[English](Getting-Started) · [Türkçe](Getting-Started-TR)
+[English](Getting-Started) · [Türkçe](Getting-Started-TR) · [Español](Getting-Started-ES) · [Français](Getting-Started-FR) · [Deutsch](Getting-Started-DE)

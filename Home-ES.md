@@ -24,7 +24,7 @@ lo explica y propone qué ajustar. Usted decide; nada cambia en Wazuh sin su apr
 
 ![Panel de guardia](images/dashboard.png)
 
-**Versión:** 0.19.0 · **Licencia:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x · 5.x en modo de prueba (vista previa) · soporte completo en la 1.0 ([Wazuh 5](Wazuh-5))
+**Versión:** 0.20.0 · **Licencia:** AGPL-3.0-only · **Python:** 3.11–3.15 · **Wazuh:** 4.x · 5.x en modo de prueba (vista previa) · soporte completo en la 1.0 ([Wazuh 5](Wazuh-5))
 
 ## Qué es y qué no es
 
@@ -113,11 +113,11 @@ flowchart LR
 
 ## Documentación
 
-Las páginas detalladas del wiki están en inglés y en turco.
+Las páginas detalladas del wiki están en inglés y en turco; la guía [Primeros pasos](Getting-Started-ES) también está en español.
 
-| Quiero… | Página (en inglés) |
+| Quiero… | Página |
 |---|---|
-| Ir de la demo a un primer informe real, paso a paso | [Getting started](Getting-Started) |
+| Ir de la demo a un primer informe real, paso a paso | [Primeros pasos](Getting-Started-ES) |
 | Instalar y configurar | [Installation](Installation), [Kubernetes](Kubernetes), [Configuration](Configuration) |
 | Usarlo a diario | [User guide](User-Guide), [Rule lifecycle](Rule-Lifecycle), [Watch](Watch), [MCP](MCP), [Features](Features) |
 | Saber qué puede hacer y adónde van los datos | [Security model](Security-Model), [Privacy](Privacy), [Security checklist](Security-Checklist) |
@@ -131,4 +131,4 @@ Preguntas y errores: [GitHub issues](https://github.com/occultera/occultera/issu
 
 ---
 
-[English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR)
+[English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR) · [Deutsch](Home-DE)

@@ -1,5 +1,7 @@
 # Başlangıç: demodan ilk gerçek rapora
 
+[English](Getting-Started) · **Türkçe** · [Español](Getting-Started-ES) · [Français](Getting-Started-FR) · [Deutsch](Getting-Started-DE)
+
 **Kimin için:** aracı ilk kez kuran herkes. **Hedef:** kendi Wazuh'unuzdan alınmış ve alan alan kontrol
 ettiğiniz bir rapor. Demo için 10 dakika, gerçek bağlantı için 30–60 dakika ayırın.
 
@@ -40,7 +42,7 @@ docker compose up -d --build
 `APP_PASSWORD`).
 
 **Beklenen:** eğilim çizgili ana göstergeler, alarm hacmi grafiği, ATT&CK taktik şeridi ve bitmiş bir rapor, açık
-sorular ve bekleyen önerilerle iş listesini gösteren **Nöbet panosu**. Demoda aynı hikâyeyle iki kaynak var: **Demo Wazuh** (4.x,
+sorular ve bekleyen önerilerle iş listesini gösteren **Genel bakış** sayfası. Demoda aynı hikâyeyle iki kaynak var: **Demo Wazuh** (4.x,
 önce gösterilir) ve **Demo Wazuh 5.0 (preview)** — test modundaki Wazuh 5.x; ortam kutucuklarıyla aralarında geçin.
 
 **Olmadıysa:** giriş tekrar giriş sayfasına dönüyorsa düz HTTP üzerinde `COOKIE_SECURE=true` vardır.
@@ -144,8 +146,8 @@ tabanında bulun. Sonraki koşu bunları okur.
 - AI turları arasında acil uyarılar: [Nöbet](Watch-TR).
 - Birden fazla Wazuh: [Kurulum](Installation-TR) (A3) ve [Yapılandırma](Configuration-TR).
 
-*0.19.0 için geçerlidir · demo adımları 2–4 0.19.0 kodu üzerinde çalıştırıldı (1. adım 0.15.0 üzerinde), 5–8 0.18.0 koduna göre kontrol edildi · 2026-11-30*
+*0.20.0 için geçerlidir · demo adımları 2–4 0.19.0 kodu üzerinde çalıştırıldı (1. adım 0.15.0 üzerinde), 5–8 0.18.0 koduna göre kontrol edildi · 2026-11-30*
 
 ---
 
-[English](Getting-Started) · [Türkçe](Getting-Started-TR)
+[English](Getting-Started) · [Türkçe](Getting-Started-TR) · [Español](Getting-Started-ES) · [Français](Getting-Started-FR) · [Deutsch](Getting-Started-DE)

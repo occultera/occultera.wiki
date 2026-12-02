@@ -1,4 +1,4 @@
-**Occultera 0.19.0**
+**Occultera 0.20.0**
 *Find the signal in the dark.*
 
 [English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR) · [Deutsch](Home-DE)
@@ -83,6 +83,13 @@
 
 **Katkı**
 - [Geliştirme](Development-TR)
+
+---
+
+**Español · Français · Deutsch**
+- [Primeros pasos](Getting-Started-ES)
+- [Premiers pas](Getting-Started-FR)
+- [Erste Schritte](Getting-Started-DE)
 
 ---
 

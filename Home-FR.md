@@ -26,7 +26,7 @@ Wazuh sans votre accord.
 
 ![Tableau de veille](images/dashboard.png)
 
-**Version :** 0.19.0 · **Licence :** AGPL-3.0-only · **Python :** 3.11–3.15 · **Wazuh :** 4.x · 5.x en mode test (aperçu) · support complet avec la 1.0 ([Wazuh 5](Wazuh-5))
+**Version :** 0.20.0 · **Licence :** AGPL-3.0-only · **Python :** 3.11–3.15 · **Wazuh :** 4.x · 5.x en mode test (aperçu) · support complet avec la 1.0 ([Wazuh 5](Wazuh-5))
 
 ## Ce que c'est, et ce que ce n'est pas
 
@@ -118,11 +118,11 @@ flowchart LR
 
 ## Documentation
 
-Les pages détaillées du wiki sont en anglais et en turc.
+Les pages détaillées du wiki sont en anglais et en turc ; le guide [Premiers pas](Getting-Started-FR) existe aussi en français.
 
-| Je veux… | Page (en anglais) |
+| Je veux… | Page |
 |---|---|
-| Aller de la démo à un premier rapport réel, pas à pas | [Getting started](Getting-Started) |
+| Aller de la démo à un premier rapport réel, pas à pas | [Premiers pas](Getting-Started-FR) |
 | Installer et configurer | [Installation](Installation), [Kubernetes](Kubernetes), [Configuration](Configuration) |
 | L'utiliser au quotidien | [User guide](User-Guide), [Rule lifecycle](Rule-Lifecycle), [Watch](Watch), [MCP](MCP), [Features](Features) |
 | Savoir ce qu'il peut faire et où vont les données | [Security model](Security-Model), [Privacy](Privacy), [Security checklist](Security-Checklist) |
@@ -135,4 +135,4 @@ Questions et anomalies : [GitHub issues](https://github.com/occultera/occultera/
 
 ---
 
-[English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR)
+[English](Home) · [Türkçe](Home-TR) · [Español](Home-ES) · [Français](Home-FR) · [Deutsch](Home-DE)
