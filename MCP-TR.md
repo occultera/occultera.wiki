@@ -80,6 +80,12 @@ Otomasyon için ya da kişisel token'lar kapalıyken:
 
 ## İstemci bağlama
 
+**Tek dosyada rehber (1.0).** **MCP erişimi** (ve Hakkında) sayfasındaki **MCP rehberini indir (.md)** tek bir
+Markdown dosyası verir: aşağıdaki her istemcinin ayarları, yapay zekâ için kullanım kuralları (alan adları, Wazuh 5
+regexp kuralları, canlıya çıkmadan önce onay) ve kurulumunuzun araçları. Token yerine bir yer tutucu var; token'ınızı
+yapıştırın ve dosyayı paylaşmayın. Her kurulum için hazır kopya:
+[`docs/mcp-quickstart.md`](https://github.com/occultera/occultera/blob/main/docs/mcp-quickstart.md).
+
 ### Claude Desktop (stdio köprüsü)
 
 Claude Desktop yerel MCP sunucularını stdio üzerinden başlatır; depo, stdio'yu `/mcp`'ye ileten standart
@@ -119,7 +125,7 @@ gerekmez. Herhangi bir MCP istemcisinden ilk bakış ve sunucuyu başlatıp ara�
 için kullanışlıdır.
 
 ```sh
-docker run -i --rm -e WDT_DEMO=true ghcr.io/occultera/occultera:0.21.0 python -m app.mcp_stdio
+docker run -i --rm -e WDT_DEMO=true ghcr.io/occultera/occultera:1.0.2 python -m app.mcp_stdio
 ```
 
 Ya da kendiniz build edin: `docker build -t occultera .` ve imaj adı olarak `occultera` kullanın.
@@ -131,7 +137,7 @@ Ya da kendiniz build edin: `docker build -t occultera .` ve imaj adı olarak `oc
   "mcpServers": {
     "wazuh-demo": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "WDT_DEMO=true", "ghcr.io/occultera/occultera:0.21.0", "python", "-m", "app.mcp_stdio"]
+      "args": ["run", "-i", "--rm", "-e", "WDT_DEMO=true", "ghcr.io/occultera/occultera:1.0.2", "python", "-m", "app.mcp_stdio"]
     }
   }
 }

@@ -72,18 +72,31 @@ etkisizdir. Eski sürüm yeni veriyle düzgün çalışmazsa yükseltmeden önce
 
 ## Sürüm notları
 
-### 0.21.0
+### 1.0.2 (0.21.x, 1.0.0 ya da 1.0.1'den)
+
+- **Wazuh 4.x ortamları için yapılandırma değişikliği yok.** İmajı değiştirin (Kustomize `newTag` / `?ref=v1.0.2`,
+  Helm chart 0.12.2). 1.0.0 ya da 1.0.1 yerine 1.0.2 kullanın: bir MCP token'ının sunucu açıldıktan sonraki ilk
+  kullanımının kaydedilmemesini düzeltir ve üst bardaki "Wazuh 5.x" etiketini geri getirir.
+- **Wazuh 5.x artık önizleme değil.** Mevcut 5.x ortamları olduğu gibi çalışır. Yeni ortam: `wazuh_version: auto` ile
+  bir kayıt ([kurulum](https://github.com/occultera/occultera/blob/main/docs/wazuh5-setup.md)).
+- **5.x'te kendi decoder ve kurallarınız:** içerik paketleri (`python -m app.wazuh.v5.package`). Wazuh 5.0.0 GA custom
+  alanı için detector oluşturmuyor; `promote … test --live` (1.0.1'den beri) bunu yapıyor. Özel kuralları 1.0.0 ile
+  ya da elle terfi ettiyseniz bir kez `python -m app.wazuh.v5.package detectors <paket>` çalıştırın.
+- **Sigma taslakları:** sayısal alanda `|re` kullanan taslak artık dağıtımdan önce reddediliyor; sabitlenmiş
+  regexp'ler için uyarı veriliyor. Canlıdaki taslaklara dokunulmuyor.
+
+### 0.21.1
 
 - **Açılış sayfası artık Bugün**; eski genel bakış **Analiz → Genel bakış** altında (`/overview`). `/?env=…&period=…`
   yer imleri açılmaya devam eder (Bugün dönemi kullanmaz); `/overview?…` bağlantıları dönemi korur.
 - Sol menünün yerini iki satırlı üst çubuk aldı. Yapılandırma gerekmez: imajı değiştirin (Kustomize `newTag` /
-  `?ref=v0.21.0`, Helm chart 0.11.0). Tema seçimi (açık / koyu / sistem) tarayıcı başına saklanır.
+  `?ref=v0.21.1`, Helm chart 0.11.0). Tema seçimi (açık / koyu / sistem) tarayıcı başına saklanır.
 
 ### 0.20.0
 
 - **İndexer rolünü kontrol edin.** Raporlar 403 ile kaydedilemiyorsa Occultera'nın indexer rolüne
   `indices:data/write/bulk` cluster yetkisini ekleyin ([yetkiler](https://github.com/occultera/occultera/blob/main/docs/permissions.md)).
-- Bunun dışında yapılandırma değişikliği gerekmez: imajı değiştirin (Kustomize `newTag` / `?ref=v0.21.0`, Helm chart 0.10.0).
+- Bunun dışında yapılandırma değişikliği gerekmez: imajı değiştirin (Kustomize `newTag` / `?ref=v0.21.1`, Helm chart 0.10.0).
   İndexer sağlık eşikleri artık ortam bazında `indexer_health` altında ayarlanabilir; varsayılanlar 0.19 davranışını korur.
 
 ### 0.19.0
@@ -92,7 +105,7 @@ etkisizdir. Eski sürüm yeni veriyle düzgün çalışmazsa yükseltmeden önce
   indexer rolüne küme yetkisi `indices:data/write/bulk` ekleyin — `docs/permissions.md`'nin önceki sürümlerindeki rolde
   bu yoktu. Wazuh 5.x'te rolün ayrıca `wazuh-findings-v5-*`, `wazuh-events-v5-*`, `wazuh-states-*` ve `.ds-wazuh-*`
   üzerinde okuma yetkisi olmalı (güncel rehbere bakın).
-- **Wazuh 4.x için yapılandırma değişikliği gerekmez.** İmajı değiştirin (Kustomize `newTag` / `?ref=v0.21.0`,
+- **Wazuh 4.x için yapılandırma değişikliği gerekmez.** İmajı değiştirin (Kustomize `newTag` / `?ref=v0.21.1`,
   Helm chart 0.9.0). 4.x eskisi gibi çalışır; altın rapor değişmedi.
 - **Wazuh 5.x test modunda (önizleme).** `wazuh_version: auto` (varsayılan) 5.x'i ortam bazında algılar; `5`
   sabitler. Wazuh 5.0.0-rc2'ye karşı test edildi — test sistemlerinde kullanın; Wazuh 5.0 genel kullanıma çıkınca
